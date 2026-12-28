@@ -56,5 +56,23 @@ ROLE_ACTIONS = [
     ["TEACHER", "enter:school", "leave", "enter:room", "enter:class", "enter:cabin?", "watch:journal", "edit:journal"],
     ["GUARD", "enter:school", "leave:school"],
     ["STUDENT", "enter:school", "enter:class?", "leave", "watch:journal?"],
-    ["PARENT", "enter:school", "leave", "watch:journal?", "enter:cabin?"]
+    ["PARENT", "enter:school", "leave", "watch:journal?"]
 ]
+
+STUDENT_CLASS = {
+    "roo": "A",
+}
+
+PARENT_CHILD = {
+    "kanga": "roo",
+}
+
+JOURNAL = {
+    "A": {
+        "roo": [5, 4, 5],
+        "piglet": [4, 4, 3],
+    },
+    "B": {
+        "tigger": [5, 5, 5],
+    },
+}

@@ -13,7 +13,8 @@ class SecureAction(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def allowed_for(self, user: SecureUser | None, conditions: list[SecureCondition]) -> None:
+    def allowed_for(self, user: SecureUser | None,
+                    conditions: list[SecureCondition]) -> None:
         """
         Метод для проверки разрешено ли действие пользователю.
 
