@@ -3,8 +3,6 @@ from src.state import SecureStateImpl
 from src.user import SecureUser
 
 
-
-
 def show_state(state: SecureStateImpl, current_user: SecureUser | None) -> None:
     state_builder = '--===[ MAGIC SCHOOL ]===--\n'
 
@@ -54,6 +52,7 @@ def show_menu() -> str | None:
     print("J) Watch journal")
     print("H) Show action history")
     print("Q) Logout")
+    print("G) Grade student: G <class> <student> <grade>")
     print()
     print("X) Exit program")
     command = input()
@@ -62,7 +61,7 @@ def show_menu() -> str | None:
         command = None
         print('Некорректная команда, попробуйте снова...')
         return
-    
+
     command_parts = command.upper().split(' ')
     match command_parts[0]:
         case 'Q':
@@ -100,17 +99,27 @@ def show_menu() -> str | None:
                 else:
                     print('Wrong area')
                     command = None
+        case 'G':
+            if len(command_parts) != 4:
+                print('Usage: G <class> <student> <grade>')
+                command = None
+            else:
+                try:
+                    int(command_parts[3])
+                except ValueError:
+                    print('Grade must be a number')
+                    command = None
 
         case _:
             command = None
 
     return command
 
+
 def show_history(state: SecureStateImpl) -> None:
     print('-- [ DAILY HISTORY ] --')
     for action in state.get_action_history():
         print(action)
-
 
 
 def main() -> None:
@@ -138,7 +147,6 @@ def main() -> None:
 
             if command == 'Q':
                 current_user = None
-
 
     show_history(state)
 

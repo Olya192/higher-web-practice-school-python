@@ -7,6 +7,7 @@ from src.action_builder.abc import SecureActionBuilder
 from src.action_builder.static_builder import StaticActionBuilder
 from src.condition.abc import SecureCondition
 from src.condition.user_logged import UserLoggedCondition
+from src.action_builder.edit_action_builder import EditActionBuilder
 
 
 class SecureService:
@@ -26,14 +27,11 @@ class SecureService:
 
         self._secure_actions_builders['E'] = EnterActionBuilder()
         self._secure_actions_builders['J'] = WatchActionBuilder()
+        self._secure_actions_builders['G'] = EditActionBuilder()
 
-    def check_action(self, action: SecureAction, conditions: list[SecureCondition]) -> None:
-        """
-        Проверка разрешений для действия.
-
-        :param action: действия для проверки.
-        :param conditions: список условий для действия.
-        """
+    def check_action(self, action: SecureAction,
+                     conditions: list[SecureCondition]) -> None:
+        
         user = None
 
         for condition in conditions:
